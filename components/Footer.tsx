@@ -8,7 +8,6 @@ import {
 } from "./icons";
 import CurrentYear from "./CurrentYear";
 import SocialLinks from "./SocialLinks";
-import CorrespondenceDisclaimer from "./CorrespondenceDisclaimer";
 
 // Link priority is deliberate: the substantial service pages under /treatment
 // come first, and the broader root-level landing pages sit last. They overlap
@@ -169,10 +168,15 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Correspondence disclaimer — sits under the contact block above */}
+      {/* Correspondence disclaimer — the full text lives in the Terms of Service */}
       <div className="border-t border-white/10">
-        <div className="container-x py-8">
-          <CorrespondenceDisclaimer variant="compact" headingLevel={2} className="max-w-5xl" />
+        <div className="container-x py-4 text-xs leading-relaxed text-white/50">
+          <Link
+            href={`${LEGAL_PATHS.terms}#electronic-communications-disclaimer`}
+            className="underline decoration-white/30 underline-offset-2 transition-colors hover:text-white"
+          >
+            Electronic Communications &amp; Formal Correspondence Disclaimer
+          </Link>
         </div>
       </div>
 

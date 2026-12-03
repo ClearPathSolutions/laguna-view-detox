@@ -34,6 +34,7 @@ export async function generateMetadata({
     description: post.excerpt,
     path: `/blog/${post.slug}`,
     image: post.image,
+    blogPost: true,
   });
 }
 

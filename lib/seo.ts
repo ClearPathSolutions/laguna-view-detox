@@ -30,6 +30,8 @@ const MAX_TITLE = 62;
  * brand that truncates in the SERP, never the descriptive part.
  */
 const MAX_BRANDED_TITLE = 70;
+/** Blog posts: longest <title>, brand included; never truncated (ClickUp 1dfjb8tm5yn). */
+const BLOG_TITLE_MAX = 60;
 const MAX_DESC = 160;
 const BRAND_SUFFIX = ` | ${site.name}`;
 /** Used when the full suffix would overflow, so <title> still differs from <h1>. */
@@ -112,6 +114,7 @@ export function pageMeta({
   image = DEFAULT_OG_IMAGE,
   noIndex = false,
   absoluteTitle = false,
+  blogPost = false,
 }: {
   title: string;
   description: string;
@@ -125,6 +128,11 @@ export function pageMeta({
    * `app/layout.tsx` — would otherwise render an unbranded `<title>`.
    */
   absoluteTitle?: boolean;
+  /**
+   * Blog post: the brand (full, then short) is kept only within 60 chars, and a
+   * title that is still too long is left whole rather than clamped (ClickUp 1dfjb8tm5yn).
+   */
+  blogPost?: boolean;
 }): Metadata {
   const clean = stripBrand(title);
   const canonical = path === "" ? "/" : path;
@@ -134,14 +142,17 @@ export function pageMeta({
   // spend the budget on the descriptive part. The root layout appends the
   // suffix via title.template, so anything that must not receive it has to be
   // emitted as `absolute`.
+  const limit = blogPost ? BLOG_TITLE_MAX : MAX_BRANDED_TITLE;
   const withBrand = clean + BRAND_SUFFIX;
-  const brandFits = withBrand.length <= MAX_BRANDED_TITLE;
+  const brandFits = withBrand.length <= limit;
   const withShortBrand = clean + SHORT_BRAND_SUFFIX;
   const renderedTitle = brandFits
     ? withBrand
-    : withShortBrand.length <= MAX_BRANDED_TITLE
+    : withShortBrand.length <= limit
       ? withShortBrand
-      : clampTitle(clean);
+      : blogPost
+        ? clean
+        : clampTitle(clean);
   const ogTitle = renderedTitle;
 
   checkSourceLengths(canonical, title, description);

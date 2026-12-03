@@ -83,6 +83,8 @@ export function reviewerLink(r: Reviewer): { path: string | null; href: string; 
 type RawPost = {
   slug: string;
   title: string;
+  /** Optional SEO <title>, separate from the H1 (`title`). Max 60 chars. */
+  seoTitle?: string;
   author?: string;
   date?: string;
   excerpt?: string;
@@ -123,6 +125,7 @@ export const allPosts: BlogPost[] = raw
     image: p.image || DEFAULT_IMAGE,
     // Legacy posts carry no alt of their own; the title describes the cover.
     imageAlt: p.title,
+    seoTitle: p.seoTitle?.trim() || undefined,
     sections: p.sections,
     reviewer: DEFAULT_REVIEWER,
   }))

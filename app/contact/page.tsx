@@ -95,8 +95,6 @@ export default function ContactPage() {
                 </a>
               </div>
 
-              <CorrespondenceDisclaimer variant="full" headingLevel={3} className="mt-6" />
-
               <div className="mt-8">
                 <p className="text-sm font-semibold text-navy-900">Follow our community</p>
                 <div className="mt-3">
@@ -120,6 +118,8 @@ export default function ContactPage() {
               </div>
             </div>
           </div>
+
+          <CorrespondenceDisclaimer variant="full" headingLevel={3} className="mt-12 lg:mt-16" />
         </div>
       </section>
 

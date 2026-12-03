@@ -1,6 +1,7 @@
 import PageHero from "@/components/PageHero";
 import LeadForm from "@/components/LeadForm";
 import SocialLinks from "@/components/SocialLinks";
+import CorrespondenceDisclaimer from "@/components/CorrespondenceDisclaimer";
 import { site } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 import { PhoneIcon, MailIcon, MapPinIcon, ClockIcon } from "@/components/icons";
@@ -93,6 +94,8 @@ export default function ContactPage() {
                   </span>
                 </a>
               </div>
+
+              <CorrespondenceDisclaimer variant="full" headingLevel={3} className="mt-6" />
 
               <div className="mt-8">
                 <p className="text-sm font-semibold text-navy-900">Follow our community</p>

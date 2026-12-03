@@ -8,6 +8,7 @@ import {
 } from "./icons";
 import CurrentYear from "./CurrentYear";
 import SocialLinks from "./SocialLinks";
+import CorrespondenceDisclaimer from "./CorrespondenceDisclaimer";
 
 // Link priority is deliberate: the substantial service pages under /treatment
 // come first, and the broader root-level landing pages sit last. They overlap
@@ -165,6 +166,13 @@ export default function Footer() {
               Verify on DHCS website
             </a>
           </p>
+        </div>
+      </div>
+
+      {/* Correspondence disclaimer — sits under the contact block above */}
+      <div className="border-t border-white/10">
+        <div className="container-x py-8">
+          <CorrespondenceDisclaimer variant="compact" headingLevel={2} className="max-w-5xl" />
         </div>
       </div>
 

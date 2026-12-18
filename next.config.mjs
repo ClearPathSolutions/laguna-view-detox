@@ -19,8 +19,7 @@ const TRAILING_SLASH = false;
 //   • Clarion chat + form-capture — scripts from www.clarionlabs.ai, both
 //     calling api.clarionlabs.ai via fetch from the browser.
 //   • Call tracking — script + beacons from *.tctm.co.
-//   • GTM / GA4 — googletagmanager.com serves both the container and the
-//     gtag library, and also the <noscript> iframe, hence frame-src.
+//   • GA4 — googletagmanager.com serves the gtag library.
 //
 // img-src allows api.clarionlabs.ai alongside 'self': Clarion-hosted images
 // load straight from the API host, which is directly cacheable and drops the
@@ -51,7 +50,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob: ${CLARION_API} ${CLARION_MEDIA}`,
   "font-src 'self' data:",
-  `frame-src https://www.google.com https://maps.google.com ${GA_SCRIPT}`,
+  "frame-src https://www.google.com https://maps.google.com",
   `connect-src 'self' ${CLARION_API} ${CALL_TRACKING} ${GA_CONNECT} ${GA_SCRIPT}`,
   "object-src 'none'",
   "base-uri 'self'",

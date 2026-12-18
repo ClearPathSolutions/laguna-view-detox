@@ -8,7 +8,6 @@ import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import Clarion from "@/components/Clarion";
 import Analytics from "@/components/Analytics";
-import Gtm from "@/components/Gtm";
 import CallTracking from "@/components/CallTracking";
 import StickyCallBar from "@/components/StickyCallBar";
 
@@ -166,7 +165,6 @@ export default function RootLayout({
         <Suspense fallback={null}>
           <Analytics />
         </Suspense>
-        <Gtm />
         <CallTracking />
       </body>
     </html>

@@ -10,6 +10,7 @@ import { CtaBand } from "@/components/sections";
 import { blogPostingSchema, breadcrumbSchema } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 import { site } from "@/lib/site";
+import { postH1 } from "@/lib/h1-overrides";
 import { PhoneIcon, ChevronRightIcon, ArrowRightIcon, ShieldIcon } from "@/components/icons";
 
 // Re-generate hourly so Clarion post edits/new posts flow through.
@@ -87,7 +88,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
               </Link>
               {post.date && <span className="text-white/60">{post.date}</span>}
             </div>
-            <h1 className="h-display mt-4 !text-white !text-[clamp(2rem,4.2vw,3.25rem)]">{post.title}</h1>
+            <h1 className="h-display mt-4 !text-white !text-[clamp(2rem,4.2vw,3.25rem)]">{postH1(post.slug, post.title)}</h1>
             <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-white/70">
               <span>By {displayAuthor(post.author)}</span>
               <span>

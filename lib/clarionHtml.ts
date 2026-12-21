@@ -130,3 +130,72 @@ export function cleanClarionHtml(html: string, opts: ClarionHtmlOptions): string
 
   return out;
 }
+
+/* ------------------------------------------------------------------ *
+ * Reference-list link text
+ *
+ * Clarion has emitted References entries as
+ *   <li id="ref2"><p>Citation text - <a href="https://x">https://x</a></p></li>
+ * i.e. the link's visible text is its own URL (Semrush flags these as links
+ * without descriptive anchor text). Inside <li id="refN"> only, an <a> whose
+ * text equals its href (ignoring a trailing slash) gets the citation text
+ * before " - " as its text, and the " - https://…" tail goes. With no citation
+ * text, the domain (www. stripped) becomes the link text. The <a> tag itself
+ * (href, rel, target) is reused as-is, the <li id> stays, so in-text [n]
+ * (#refN) anchors keep working. Other links are untouched.
+ * ------------------------------------------------------------------ */
+
+function decodeEntities(s: string): string {
+  return s
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#0*39;|&apos;/gi, "'")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&amp;/gi, "&");
+}
+
+function sameUrl(text: string, href: string): boolean {
+  const norm = (v: string) => decodeEntities(v).trim().replace(/\/+$/, "").toLowerCase();
+  const t = norm(text.replace(/<[^>]+>/g, ""));
+  return t !== "" && t === norm(href);
+}
+
+function domainOf(href: string): string {
+  try {
+    return bareHost(new URL(decodeEntities(href)).hostname);
+  } catch {
+    return decodeEntities(href).replace(/^https?:\/\//i, "").replace(/\/.*$/, "");
+  }
+}
+
+function fixReferenceItem(inner: string): string {
+  const anchorRe = /<a\b([^>]*)>([\s\S]*?)<\/a>/gi;
+  let out = "";
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = anchorRe.exec(inner))) {
+    const [whole, attrs, text] = m;
+    const href = getAttr(attrs, "href");
+    if (!href || !sameUrl(text, href)) continue;
+    const before = inner.slice(last, m.index);
+    // Leading block/inline wrappers (e.g. <p>) stay outside the link; the
+    // citation is the text after them, up to a " - " separator before the URL.
+    const parts = before.match(/^((?:\s*<(?:p|span|div)\b[^>]*>)*\s*)([\s\S]*?)\s+[-–—]\s*$/i);
+    const citation = parts?.[2].trim() ?? "";
+    if (parts && citation && !/<a\b/i.test(citation)) {
+      out += `${parts[1]}<a${attrs}>${citation}</a>`;
+    } else {
+      out += `${before}<a${attrs}>${escapeAttr(domainOf(href))}</a>`;
+    }
+    last = m.index + whole.length;
+  }
+  return last === 0 ? inner : out + inner.slice(last);
+}
+
+export function fixReferenceLinkText(html: string): string {
+  return html.replace(
+    /(<li\b[^>]*\bid="ref\d+"[^>]*>)([\s\S]*?)(<\/li>)/gi,
+    (_whole, open: string, inner: string, close: string) => `${open}${fixReferenceItem(inner)}${close}`,
+  );
+}

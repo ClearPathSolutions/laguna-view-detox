@@ -2,7 +2,7 @@ import blogData from "@/content/blog.json";
 import { site } from "@/lib/site";
 import { displayAuthor } from "@/lib/authors";
 import { isAllowedImageHost } from "@/lib/image-hosts.mjs";
-import { cleanClarionHtml } from "@/lib/clarionHtml";
+import { cleanClarionHtml, fixReferenceLinkText } from "@/lib/clarionHtml";
 
 export type BlogPost = {
   slug: string;
@@ -335,7 +335,7 @@ function normalizeClarion(p: ClarionPost): BlogPost {
     seoTitle: typeof p.meta_title === "string" && p.meta_title.trim() ? p.meta_title.trim() : undefined,
     bodyHtml:
       typeof p.body_html === "string"
-        ? anchorizeHeadings(tuneInlineImages(onSiteImages(p.body_html)))
+        ? fixReferenceLinkText(anchorizeHeadings(tuneInlineImages(onSiteImages(p.body_html))))
         : undefined,
     reviewer: resolveReviewer(p),
   };
